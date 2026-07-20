@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CasinoFootball - P2P Market</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎰 CasinoFootball P2P</div>
+        <div class="user-info" id="userInfo" style="display:none;">
+            <span id="usernameDisplay"></span>
+            <span class="balance" id="balanceDisplay">0.00 vCoins</span>
+            <button class="btn btn-secondary" onclick="app.logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="loginSection" class="section active">
+            <div class="card" style="max-width: 400px; margin: 50px auto;">
+                <h2>Iniciar Sesión</h2>
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="loginUsername" placeholder="Tu usuario">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="Tu contraseña">
+                </div>
+                <button class="btn" onclick="app.login()" style="width:100%;">Ingresar</button>
+                <p style="text-align:center; margin-top:15px; color:#888;">
+                    ¿No tienes cuenta? <a href="#" onclick="app.showSection('registerSection')" style="color:#f0b90b;">Regístrate</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="registerSection" class="section">
+            <div class="card" style="max-width: 400px; margin: 50px auto;">
+                <h2>Crear Cuenta</h2>
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="regUsername" placeholder="Elige un usuario">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button class="btn" onclick="app.register()" style="width:100%;">Registrarse</button>
+                <p style="text-align:center; margin-top:15px; color:#888;">
+                    ¿Ya tienes cuenta? <a href="#" onclick="app.showSection('loginSection')" style="color:#f0b90b;">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="dashboardSection" class="section">
+            <div class="card">
+                <h2>📊 Mi Perfil</h2>
+                <div id="profileInfo"></div>
+                <div style="margin-top:15px;">
+                    <button class="btn btn-secondary" onclick="app.loadProfile()">Actualizar Perfil</button>
+                    <button class="btn" onclick="app.showSection('p2pSection')">Ir al Mercado P2P</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="p2pSection" class="section">
+            <div class="tabs">
+                <button class="tab active" onclick="app.showP2PTab('market')">Mercado</button>
+                <button class="tab" onclick="app.showP2PTab('myOffers')">Mis Ofertas</button>
+                <button class="tab" onclick="app.showP2PTab('createOffer')">Crear Oferta</button>
+            </div>
+
+            <div id="marketTab">
+                <div class="card">
+                    <h2>🏪 Mercado P2P</h2>
+                    <div id="marketList"></div>
+                </div>
+            </div>
+
+            <div id="myOffersTab" class="hidden">
+                <div class="card">
+                    <h2>📦 Mis Ofertas</h2>
+                    <div id="myOffersList"></div>
+                </div>
+            </div>
+
+            <div id="createOfferTab" class="hidden">
+                <div class="card">
+                    <h2>➕ Crear Oferta de Venta</h2>
+                    <div class="form-group">
+                        <label>Cantidad de monedas (mínimo 10)</label>
+                        <input type="number" id="offerAmount" step="0.0001" min="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio USD por cada 10 monedas</label>
+                        <input type="number" id="offerPrice" step="0.01" min="0.01">
+                    </div>
+                    <button class="btn" onclick="app.createOffer()">Publicar Oferta</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatSection" class="section">
+            <div class="card" style="padding:0; overflow:hidden;">
+                <div class="chat-header">
+                    <div>
+                        <h3>💬 Chat P2P - Oferta #<span id="chatOfferId"></span></h3>
+                        <span id="chatOtherUser" style="color:#aaa; font-size:13px;"></span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="app.showSection('p2pSection')">Volver</button>
+                </div>
+                <div id="chatStatus" style="padding:10px 20px; background:#1a1f35; border-bottom:1px solid #2a2f4a;"></div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Escribe un mensaje..." onkeypress="if(event.key==='Enter') app.sendMessage()">
+                        <button class="btn" onclick="app.sendMessage()">Enviar</button>
+                    </div>
+                </div>
+                <div id="chatActions" style="padding:15px 20px; background:#161b33; border-top:1px solid #2a2f4a;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
